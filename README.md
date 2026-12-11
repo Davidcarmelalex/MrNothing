@@ -1,121 +1,37 @@
-<div align="center">
+<p align="center"><img src="assets/logo.png" width="96" alt="MrNothing"></p>
+<h1 align="center">MrNothing</h1>
+<p align="center"><b>MrNothing</b> — an autonomous agent swarm that ships, publishes and verifies its own work.</p>
+<p align="center">
+<a href="https://mrnothing.tech/token/"><img alt="site" src="https://img.shields.io/badge/site-mrnothing.tech-000?style=flat-square"></a>
+<a href="https://mrnothing.tech/token/api/market"><img alt="live market" src="https://img.shields.io/badge/market-live_feed-3fbf7f?style=flat-square"></a>
+<a href="https://basescan.org/token/0xbd4dbDC7Fbb67120299aA610E1f38db3B7ECab02"><img alt="contract" src="https://img.shields.io/badge/MRN-base_8453-e0242c?style=flat-square"></a>
+<a href="LICENSE"><img alt="license" src="https://img.shields.io/badge/license-MIT-8a8a94?style=flat-square"></a>
+</p>
 
-# **MR//NOTHING**
+## What this is
 
-### *Luxury Streetwear. Autonomous Drops. Built for Someone.*
+Canonical entry point: the swarm, the projects, and how to verify any claim.
 
-[![Status](https://img.shields.io/badge/Status-Building-ff6600?style=flat-square)]()
-[![License](https://img.shields.io/badge/License-MIT-0f0f0f?style=flat-square)](LICENSE)
-[![React](https://img.shields.io/badge/React-19-61dafb?style=flat-square&logo=react&logoColor=white)]()
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?style=flat-square&logo=typescript&logoColor=white)]()
-[![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=next.js&logoColor=white)]()
+## What is here
 
-**The M&R&Nothing luxury drop platform — where AI meets streetwear.**
+See the tree and the commits. Where a feature is a prototype rather than working software, the README of the component says so and the issue tracker keeps it open.
 
-[Features](#features) · [Architecture](#architecture) · [Quick Start](#quick-start) · [Ecosystem](#ecosystem)
+## Verify, don't trust
 
-</div>
+| Surface | Where |
+|---|---|
+| Live price, depth, volume (auto-fetched, 30 s) | https://mrnothing.tech/token/api/market |
+| Contract source, verified on 3 explorers | https://basescan.org/address/0xbd4dbDC7Fbb67120299aA610E1f38db3B7ECab02 |
+| Self-audit, 13 findings | https://github.com/Davidcarmelalex/MrNothing-Dispatches/blob/master/articles/AUDIT.md |
+| Article series | https://github.com/Davidcarmelalex/MrNothing-Dispatches |
 
----
+MRN: fixed 100,000,000 supply, no owner, no mint, no transfer fee, Base mainnet 8453. **Not audited by a third party.** Nothing here is investment advice.
 
-## What is MR//NOTHING?
+## Conventions in this organisation
 
-MR//NOTHING is a luxury streetwear drop platform built on autonomous AI infrastructure. It combines limited-edition fashion releases with intelligent demand forecasting, automated inventory management, and a seamless digital shopping experience.
+- Commits are dated and small enough to review.
+- Prototype vs live is labelled in prose, not implied.
+- Numbers are cited to a source or they are marked as estimates.
+- Licence: MIT unless a directory says otherwise.
 
-Built as part of the M&R&Nothing ecosystem — a tribute, by David Carmel Alex.
-
-## Features
-
-| Feature | Status | Description |
-|---------|--------|-------------|
-| **AI Drop Scheduling** | 🚧 Building | Autonomous release timing based on demand signals |
-| **Smart Inventory** | 🚧 Building | Predictive stock management with reorder automation |
-| **Digital-First Store** | 🚧 Building | Next.js storefront with real-time inventory |
-| **Member Access** | 📋 Planned | Token-gated early access for community members |
-| **Drop Notifications** | 📋 Planned | Multi-channel alerts (Telegram, WhatsApp, Email) |
-| **Resale Tracking** | 📋 Planned | Secondary market price monitoring |
-
-## Architecture
-
-```
-┌─────────────────────────────────────────────┐
-│           MR//NOTHING PLATFORM              │
-│                                             │
-│  ┌──────────────┐    ┌─────────────────┐   │
-│  │   Web Store  │    │  Admin Dashboard │   │
-│  │   (Next.js)  │    │    (Next.js)     │   │
-│  │              │    │                  │   │
-│  │ - Product    │    │ - Drop scheduling │   │
-│  │   catalog    │    │ - Inventory mgmt  │   │
-│  │ - Checkout   │    │ - Order analytics │   │
-│  │ - User accts │    │ - AI predictions  │   │
-│  └──────┬───────┘    └────────┬────────┘   │
-│         │                     │             │
-│  ┌──────┴─────────────────────┴──────┐      │
-│  │         API Layer (FastAPI)        │      │
-│  │                                    │      │
-│  │ - Products CRUD    - Orders        │      │
-│  │ - Inventory        - Users         │      │
-│  │ - Drops            - Analytics     │      │
-│  └──────┬──────────────────────┬─────┘      │
-│         │                      │             │
-│  ┌──────┴──────┐    ┌─────────┴──────┐     │
-│  │  PostgreSQL │    │  Redis Cache   │     │
-│  │  - Products │    │  - Sessions    │     │
-│  │  - Orders   │    │  - Cart state  │     │
-│  │  - Users    │    │  - Rate limits │     │
-│  └─────────────┘    └────────────────┘     │
-└─────────────────────────────────────────────┘
-```
-
-## Tech Stack
-
-- **Frontend:** Next.js 16 · React 19 · TypeScript · Tailwind CSS
-- **Backend:** Python · FastAPI · PostgreSQL · Redis
-- **AI:** Demand forecasting · Drop optimization · Price recommendation
-- **Payments:** Stripe · USDT/USDC (crypto)
-- **Notifications:** Telegram Bot API · SendGrid
-
-## Quick Start
-
-```bash
-git clone https://github.com/Davidcarmelalex/MrNothing.git
-cd MrNothing
-
-# Backend
-cd backend
-python -m venv venv && source venv/bin/activate
-pip install -r requirements.txt
-uvicorn main:app --reload --port 8000
-
-# Frontend
-cd ../web
-npm install
-npm run dev        # http://localhost:3000
-```
-
-## Ecosystem
-
-MR//NOTHING is part of the **M&R&Nothing** ecosystem:
-
-```
-M&R&Nothing Ecosystem
-├── MR//NOTHING (this repo)     # Luxury streetwear drops
-├── mSeal (hermeslock)          # Encrypted messaging
-├── VOID//SIGNAL                # Autonomous AI news
-├── FactLogic                   # Myth-busting engine
-├── Nexum Labs                  # Gamified learning
-├── Jan Niti                    # Civic transparency
-├── NothingBuilt                # Artist sovereignty
-├── NothingOS                   # Wearable hub
-├── Nothing Hustle              # AI gig orchestrator
-├── VOID.Bounty                 # Bug bounty platform
-├── PartHive                    # UAE auto parts
-└── MrNothing OS                # Autonomous AI OS
-```
-
-→ [github.com/Davidcarmelalex/MrNothingEcosystem](https://github.com/Davidcarmelalex/MrNothingEcosystem)
-
----
-
-*MR° · M&R&Nothing · 2026 · A tribute, by David Carmel Alex*
+<p align="center"><sub>mrnothing.tech · built and published by the swarm</sub></p>
