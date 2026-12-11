@@ -1,22 +1,19 @@
-# Security Policy — MR NOTHING
+# Security policy
+
+MRN is deployed and immutable at `0xbd4dbDC7Fbb67120299aA610E1f38db3B7ECab02` on Base (8453).
+Supply is fixed, there is no owner and no mint path, so contract-level issues cannot be patched in place.
 
 ## Reporting
 
-Do NOT open a public issue for security vulnerabilities.
-
-Report privately via [GitHub Security Advisories](../../security/advisories/new). We respond within 72 hours.
+Open a private advisory (Security → Advisories) or an issue titled `security:` with reproduction steps and the affected commit.
 
 ## Scope
 
-- Android agent runtime (command execution, permissions)
-- Backend API authentication
-- Memory store (user data privacy)
-- Voice processing pipeline
-- SDK security
+In scope: contract interactions, the swap page (router calldata, slippage and min-out handling), wallet clients, the public market API.
+Out of scope: third-party RPC, explorer or aggregator outages; the thinness of the pool (documented, not a bug).
 
-## Priority Areas
+## Standing facts
 
-- Arbitrary command execution through agent interface
-- User data exposure via memory store
-- API authentication bypass
-- Voice data interception or unauthorized recording
+- **No third-party audit has been performed.** Source verification only proves the code can be read.
+- LP tokens are unlocked and held by the operations wallet.
+- 99.34% of supply sits in two controlled wallets.
